@@ -1,11 +1,67 @@
 [
   {
+    "id": 5,
+    "slug": "propel",
+    "title": "Project PROPEL",
+    "tagline": "Student wellbeing",
+    "short_desc": "Weekly check-ins and follow-up tools for an ASU student wellbeing study.",
+    "long_desc": "Every week, students in ASU University College’s PROPEL study answer a short check-in about money and college life, time management, social connection, and study strategies. I built the student app and the staff portal used to run the study.\n\n## What happens after a check-in\nThe scoring engine identifies the area where a student could use the most support. Rules select four tasks from a bank written by the research team. A personalization step can adapt the wording using scores and category labels. Names and journal entries stay outside that step. If it is unavailable, the student sees the original tasks.\n\n## The coach’s side\nWhen a score crosses a study threshold, the system emails a care coach. Students can also ask for contact themselves. Staff can adjust the questions, task bank and schedule, and preview the student experience before publishing a change. Preview mode suppresses writes and notifications.\n\nI implemented the web interfaces in React and TypeScript. Python Lambda functions handle check-ins and staff actions, DynamoDB stores the study records, and scheduled workers deliver follow-ups.",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "AWS CDK",
+      "Lambda",
+      "DynamoDB",
+      "Cognito"
+    ],
+    "featured": true,
+    "visible": true,
+    "year": 2026,
+    "display_order": 1
+  },
+  {
+    "id": 6,
+    "slug": "field-record-evaluation",
+    "title": "Jane Goodall Institute (JGI) field evaluation",
+    "tagline": "Conservation research",
+    "short_desc": "Testing handwritten chimpanzee observations against the records produced by a digitization pipeline.",
+    "long_desc": "At Gombe, observers record chimpanzee activity by hand. On a Tiki sheet, each column represents an animal and each row covers 15 minutes. A slash and a dot can mean different levels of certainty that an animal was present. I co-evaluated how well the Jane Goodall Institute’s digitization pipeline preserved those distinctions.\n\n## Checking the reference\nShaashvat Mittal and I split 27 historical sheets. I evaluated 13, tracing observations from the scans through to the database records. At first, few arrival times agreed with the older database. Checking the scans revealed omissions and timing differences in the reference itself.\n\n## What we measured\nWe reran the evaluation against hand-verified marks. On the historical Kasekela sheets in the evaluation, the pipeline captured about 95% of the recorded presence time. More than 99% of the presence time it reported was supported by the sheets. Those figures measure time, rather than the percentage of pages transcribed perfectly.\n\nWe left a repeatable scoring harness so the team could compare later builds against the same records. A separate evaluation of mother-infant sheets checked observation times, group membership and whether a processed page reached the database.",
+    "tech_stack": [
+      "Python",
+      "Amazon Bedrock",
+      "Computer vision",
+      "AWS Step Functions"
+    ],
+    "featured": true,
+    "visible": true,
+    "year": 2026,
+    "display_order": 2
+  },
+  {
+    "id": 7,
+    "slug": "offline-convert",
+    "title": "Offline Convert",
+    "tagline": "Windows application",
+    "short_desc": "A Windows file converter that handles documents, images and media entirely on-device.",
+    "long_desc": "I built Offline Convert for the files I used to send to a different website for each conversion. It runs on Windows and bundles the conversion engines, so a document, recording or spreadsheet can stay on the machine from input to output.\n\n## Choosing an output\nThe app reads the source format before offering a destination. A video can become an audio track, a spreadsheet can become a CSV, and a multipage PDF can become a ZIP containing an image of each page. For PDF-to-Word conversion, it can extract editable text or keep each page as an image when the layout matters.\n\n## Keeping track of results\nConverted files go to Downloads. If the filename already exists, the app numbers the new copy. A SQLite history keeps the last 250 successful conversions so I can reopen a result without remembering what I called it. FFmpeg handles media conversion inside the packaged app.",
+    "tech_stack": [
+      "Python",
+      "FFmpeg",
+      "SQLite",
+      "Windows"
+    ],
+    "featured": true,
+    "visible": true,
+    "year": 2026,
+    "display_order": 3
+  },
+  {
     "id": 1,
     "slug": "domainflow",
     "title": "DomainFlow",
-    "tagline": "AI-Powered Domain Modeling & Requirements Engine",
-    "short_desc": "An enterprise-grade SaaS platform that automates the software design lifecycle.",
-    "long_desc": "An enterprise SaaS that orchestrates GPT-4o & Gemini to automate software design. Features a custom multi-LLM pipeline for generating UML diagrams, user personas, and requirement documentation.\n\n## System Architecture\n- Client Layer: React SPA handling complex state for interactive matrices (DSM) and canvas rendering (UML)\n- API Layer: Express.js middleware manages Authentication (RBAC) and routing\n- Intelligence Layer: Dedicated service module routes prompts to specific AI providers based on strength\n- Data Layer: Normalized MySQL schema (30+ tables) stores strict relationships between Entities, Features, and Actors\n\n## Multi-Model AI Integration\n- OpenAI GPT-4o: Used for deterministic tasks like generating Lean Canvas sections, defining strict MoSCoW feature sets, and validating business logic rules\n- Google Gemini 1.5 Pro: Utilized for high-context generation, specifically for fleshing out detailed User Personas, Use Case preconditions, and Triggers where large context windows are beneficial\n\n## Algorithmic Type Combination Analysis\n- Cartesian Product Algorithm generates every possible combination of entity types (e.g., UserType × SubscriptionStatus × Region)\n- System generates thousands of combinations, batch-processed (100 items/batch) through GPT-4o\n- Automatically flags \"Impossible\" or \"Special Case\" combinations, reducing manual QA time by 90%\n\n## Tech Stack\n- Frontend: React 18, Vite, Material-UI, Konva (Canvas/UML Visualization)\n- Backend: Node.js, Express.js (REST API)\n- Database: MySQL 8.0 (AWS RDS), Redis (Caching)\n- AI Layer: OpenAI GPT-4o (Logic/Validation), Google Gemini 1.5 Pro (Context Generation)\n- Infrastructure: AWS RDS, JWT Auth, Docker",
+    "tagline": "Domain modeling",
+    "short_desc": "Turn software requirements into diagrams, business rules and test cases.",
+    "long_desc": "I built DomainFlow to keep a software model and its requirements in the same workspace. Actors, features and business rules live in MySQL. The React editor uses those relationships to draw UML diagrams and show dependencies between features.\n\n## Finding the awkward cases\nA business rule can depend on a user’s role, subscription and region at the same time. The backend enumerates the combinations and groups them into batches for review. That makes it possible to catch a combination that two individually reasonable rules treat differently.\n\n## Keeping generated documents consistent\nThe service selects the relevant actors and conditions before asking a model to draft a use case. It validates the returned data against a schema and checks for existing entities before saving. Reviewers can return to the diagram to inspect the relationships behind a generated document.",
     "tech_stack": [
       "React",
       "Node.js",
@@ -14,11 +70,9 @@
       "MySQL",
       "AWS RDS"
     ],
-    "links": {},
-    "featured": true,
+    "featured": false,
     "visible": true,
-    "cover_image": null,
-    "display_order": 1,
+    "display_order": 4,
     "created_at": "2026-04-08 03:48:42",
     "updated_at": "2026-04-08 03:48:42"
   },
@@ -26,9 +80,9 @@
     "id": 2,
     "slug": "stayora",
     "title": "Stayora",
-    "tagline": "AI-Driven Hospitality Intelligence Platform",
-    "short_desc": "Real-time analytics platform deployed for luxury hotels (CHF 45M+ revenue) with Text-to-SQL and RAG capabilities.",
-    "long_desc": "Real-time analytics platform deployed for luxury hotels (CHF 45M+ revenue). Features a \"Text-to-SQL\" engine and RAG-based review analysis to democratize data access for non-technical staff.\n\n## System Architecture\n- Orchestration Layer: Node.js/Express API gateway handles authentication, session management, and routes requests\n- Structured Data Layer: Operational metrics stored in normalized MySQL schema for strict ACID compliance and financial reporting\n- Unstructured Intelligence: Guest reviews processed by Python FastAPI service, vector-embedded, and stored in ChromaDB for semantic search\n\n## Text-to-SQL Query Engine\n- Context Injection: Prompt dynamically injects SQL schema and user role context to ensure AI understands table relationships\n- Safety Layer: Middleware parses generated SQL to enforce SELECT-only execution, preventing injection attacks or accidental data mutation\n- Self-Correction: If query fails, error message is fed back into the LLM to auto-correct the syntax\n\n## Tech Stack\n- Frontend: React 18, Vite, TailwindCSS, Recharts\n- Backend: Node.js (API Gateway), Python FastAPI (Review Analysis Microservice)\n- Database: MySQL (Structured Metrics), ChromaDB (Vector Embeddings)\n- AI/ML: OpenAI GPT-4o (SQL Generation), text-embedding-ada-002\n- Infrastructure: AWS EC2, Docker, Passport.js (OAuth 2.0)",
+    "tagline": "Hospitality analytics",
+    "short_desc": "A hotel dashboard for exploring operating data and searching guest reviews.",
+    "long_desc": "I built Stayora for hotel teams that needed to ask questions of operating figures and guest reviews. The two sources called for different approaches. Revenue and occupancy are structured records in MySQL. Guest feedback is free text that may describe the same issue in several ways.\n\n## From question to query\nFor an operating question, the backend supplies the database schema and the user’s role to the query generator. It checks that the resulting SQL is read-only before running it. For a question about reviews, a Python service retrieves relevant passages from a ChromaDB index.\n\n## Dashboard performance\nI implemented six-role access control and optimized queries behind the dashboard. The query changes cut average dashboard load time by about 60% for the hotel client.",
     "tech_stack": [
       "React",
       "Python FastAPI",
@@ -36,11 +90,9 @@
       "MySQL",
       "Docker"
     ],
-    "links": {},
-    "featured": true,
+    "featured": false,
     "visible": true,
-    "cover_image": null,
-    "display_order": 2,
+    "display_order": 5,
     "created_at": "2026-04-08 03:48:42",
     "updated_at": "2026-04-08 03:48:42"
   },
@@ -48,9 +100,9 @@
     "id": 3,
     "slug": "rce-engine",
     "title": "RCE Engine",
-    "tagline": "Distributed Remote Code Execution Platform",
-    "short_desc": "A production-grade microservices platform for securely executing untrusted user code with Defense-in-Depth security.",
-    "long_desc": "A production-grade microservices platform for securely executing untrusted code. Implements a \"Defense-in-Depth\" security model using ephemeral Docker containers and Go orchestration.\n\n## Defense-in-Depth Security Model\n- Network Isolation: Containers spawned with NetworkDisabled: true to prevent external calls\n- Capability Dropping: All Linux capabilities (CapDrop: [\"ALL\"]) removed, no-new-privileges enforced\n- Resource Quotas: Hard limits on RAM (128MB), CPU (0.5 cores), and PIDs (max 50) to prevent Fork Bombs\n- Ephemeral Lifecycle: Containers utilize AutoRemove flag, ensuring immediate destruction after 5-second timeout\n\n## High-Performance Orchestration (Go)\n- Sibling Container Pattern: Worker communicates with host Docker socket to spawn sibling containers, reducing overhead vs Docker-in-Docker\n- Throughput: System processes submissions with <500ms overhead, excluding runtime\n\n## Tech Stack\n- Frontend: React 18, TypeScript, Vite, Monaco Editor\n- Backend: Node.js (API Gateway), Go (Execution Engine), Python (Static Analysis)\n- Infrastructure: Docker, Nginx (Reverse Proxy), Redis (Message Queue)\n- Database: MongoDB (Persistence), Redis (Caching/Queues)\n- Observability: Prometheus, Grafana, cAdvisor",
+    "tagline": "Developer tools",
+    "short_desc": "Run code submissions in short-lived containers and return the output to a browser.",
+    "long_desc": "I built a browser-based editor that sends a code submission to a worker and returns its output. The web request and the execution run separately, so a slow submission does not tie up the API while it runs.\n\n## Following one submission\nA Node.js service puts the job on a Redis queue. A Go worker picks it up, starts a fresh Docker container and collects the result. Jobs run with a time limit, restricted memory and CPU, and no external network access. The worker discards the container when the job finishes.\n\n## Watching the workers\nPrometheus collects service and container metrics, and Grafana displays them. That gives me a way to distinguish a program spending time computing from a submission waiting for a worker.",
     "tech_stack": [
       "Go",
       "Node.js",
@@ -59,13 +111,9 @@
       "Prometheus",
       "Grafana"
     ],
-    "links": {
-      "github": "https://github.com/p0oru/code_editor"
-    },
-    "featured": true,
+    "featured": false,
     "visible": true,
-    "cover_image": null,
-    "display_order": 3,
+    "display_order": 6,
     "created_at": "2026-04-08 03:48:42",
     "updated_at": "2026-04-08 03:48:42"
   },
@@ -73,9 +121,9 @@
     "id": 4,
     "slug": "whatsapp-rag",
     "title": "WhatsApp RAG",
-    "tagline": "Fully Local Retrieval-Augmented Generation on Windows",
-    "short_desc": "Private, fully local Q&A over WhatsApp chats using local embeddings, ChromaDB, and llama.cpp.",
-    "long_desc": "End-to-end local RAG system for WhatsApp group chat exports. Parses raw logs to JSONL, builds a Chroma vector index with local embeddings, optionally reranks with a local cross-encoder, and answers with a local LLM. Nothing leaves the machine.\n\n## Architecture\n- Data: WhatsApp .txt → normalized JSONL (one message per line)\n- Indexing: JSONL → conversational chunks → embeddings → Chroma persistent store (citations in metadata)\n- Retrieval: embed query → retrieve top-k → optional cross-encoder rerank\n- Generation: grounded prompt → local LLM answers concisely with inline citations\n\n## Tech Stack\n- Python 3.10/3.11 with CUDA 12.1/12.2\n- SentenceTransformers BAAI/bge-large-en-v1.5\n- ChromaDB persistent vector store\n- llama-cpp-python with Llama 3.1 8B GGUF\n- Optional: cross-encoder/ms-marco-MiniLM-L-6-v2 for reranking\n- Gradio web UI",
+    "tagline": "Local search",
+    "short_desc": "Search an exported WhatsApp conversation and trace each answer to the original messages.",
+    "long_desc": "I built a local search tool for an exported WhatsApp group chat. A keyword search works when I remember the phrase someone used. For a question about a past conversation, I wanted to find the relevant exchange and see the messages behind the answer.\n\n## Turning messages into passages\nThe parser normalizes the export into individual messages, then groups neighboring messages so a short reply keeps its context. SentenceTransformers generates embeddings, and ChromaDB stores each passage alongside the message references needed for citations.\n\n## Answering on the same computer\nThe app retrieves candidate passages and can rerank them before passing them to a local model through llama.cpp. The Gradio interface shows the answer with references to the messages. Indexing and generation both run on Windows.",
     "tech_stack": [
       "Python",
       "ChromaDB",
@@ -84,12 +132,63 @@
       "Gradio",
       "CUDA"
     ],
-    "links": {},
     "featured": false,
     "visible": true,
-    "cover_image": null,
-    "display_order": 4,
+    "display_order": 7,
     "created_at": "2026-04-08 03:48:42",
     "updated_at": "2026-04-08 03:48:42"
+  },
+  {
+    "id": 8,
+    "slug": "home-server",
+    "title": "Raspberry Pi home server",
+    "tagline": "Self-hosting",
+    "short_desc": "A Raspberry Pi 5 running media, file storage and the original version of this portfolio.",
+    "long_desc": "Before this site moved to static hosting, it ran on my Raspberry Pi 5 alongside Jellyfin and a file browser. Running the portfolio there meant looking after the machine that served it as well as the React application.\n\n## Getting a change online\nDocker kept the services separate. I configured DNS and Cloudflare Tunnel for incoming requests, then set up a webhook so a push to the repository could deploy the portfolio to the Pi. Prometheus and Grafana gave me a view of the services after deployment.\n\nThe current portfolio builds individual pages ahead of time. The Pi setup was the earlier version of its deployment, and the reason I got interested in what happens between a Git push and a page loading in a browser.",
+    "tech_stack": [
+      "Linux",
+      "Docker",
+      "Raspberry Pi",
+      "Cloudflare Tunnel"
+    ],
+    "featured": false,
+    "visible": true,
+    "year": 2025,
+    "display_order": 8
+  },
+  {
+    "id": 9,
+    "slug": "workday-job-filter",
+    "title": "ASU job filter",
+    "tagline": "Browser extension",
+    "short_desc": "Sort ASU student job listings by technical role and filter them by hourly pay.",
+    "long_desc": "I made this Chrome extension while looking through ASU’s student jobs. The two things I wanted to check first were whether a role involved computing and whether its base hourly rate met my minimum.\n\n## Reading the pay field\nListings express pay as a single rate, a range or a sentence in the description. The parser looks for hourly amounts and gives explicitly labeled base pay priority. A higher figure mentioned elsewhere in a listing should not make a lower-paying job pass the filter.\n\n## Browsing the listings\nThe extension prioritizes technical roles inside the existing results page. Its sidebar holds the pay and role filters and collapses when I want the space back. As Workday loads more listings, the extension applies the same preferences to the new results.",
+    "tech_stack": [
+      "JavaScript",
+      "Chrome Extensions",
+      "CSS"
+    ],
+    "featured": false,
+    "visible": true,
+    "year": 2026,
+    "display_order": 9
+  },
+  {
+    "id": 10,
+    "slug": "planeping",
+    "title": "PlanePing",
+    "tagline": "Aircraft tracking",
+    "short_desc": "Get a phone notification when an aircraft passes nearby.",
+    "long_desc": "I built PlanePing to answer the question I have when I hear an aircraft overhead. My phone reports its position through OwnTracks. A small Python service then looks for nearby aircraft and sends me the callsign, altitude, speed and direction in a notification.\n\n## Deciding when to notify\nThe service can filter by altitude or aircraft type. A per-aircraft cooldown keeps a circling plane from triggering a new alert on every poll. If the phone stops reporting for 24 hours, the service pauses polling and warns me once.\n\n## Running it at home\nThe service runs in one Docker container with a SQLite database and uses ntfy to deliver notifications. I can adjust the filters in the configuration file while it is running.",
+    "tech_stack": [
+      "Python",
+      "Docker",
+      "OwnTracks",
+      "ntfy"
+    ],
+    "featured": false,
+    "visible": true,
+    "year": 2026,
+    "display_order": 10
   }
 ]

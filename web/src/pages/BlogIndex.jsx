@@ -11,7 +11,7 @@ export default function BlogIndex() {
   const { posts, loading } = usePosts()
 
   return (
-    <div className="container">
+    <div className="container page">
       <div className={styles.header}>
         <h1>Blog</h1>
         <p className={styles.sub}>Notes on what I'm learning and building</p>

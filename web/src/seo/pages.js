@@ -53,7 +53,7 @@ export function homeMeta() {
   return [
     ...pageMeta({
       title: 'Puru Singh — Software Engineer · CS @ Arizona State University',
-      description: 'Portfolio of Puru Singh — CS student at Arizona State University and Software Development Engineer at the ASU AI Cloud Innovation Center. Projects and resume.',
+      description: "Portfolio of Puru Singh at ASU's AI Cloud Innovation Center. Projects include PROPEL, a Jane Goodall Institute evaluation and Offline Convert.",
       path: '/',
     }),
     { 'script:ld+json': personJsonLd() },
@@ -72,7 +72,7 @@ export function aboutMeta() {
 export function projectsMeta() {
   return pageMeta({
     title: titleFor('Projects'),
-    description: `Full-stack and AI projects by Puru Singh: ${projects.map((p) => p.title).join(', ')}.`,
+    description: 'Software projects by Puru Singh, including the PROPEL student wellbeing study, field record evaluation, desktop tools and self-hosted applications.',
     path: '/projects',
   })
 }

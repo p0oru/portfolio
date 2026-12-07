@@ -6,7 +6,7 @@
     "start_date": "2026-05",
     "end_date": null,
     "is_current": true,
-    "description": "Build full-stack, AI-powered prototypes for education and public-sector challenges on AWS, using Amazon Bedrock for LLM workloads and AWS CDK to define infrastructure as code. Developed a cross-model verification workflow on Bedrock's Converse API that orchestrates multiple foundation models to cross-check outputs and improve reliability. Own projects end to end using Amazon's Working Backwards methodology, authoring PR/FAQ docs before implementation and presenting design trade-offs to AWS Solutions Architects.",
+    "description": "I built PROPEL's student check-in and staff tools for ASU University College. For the Jane Goodall Institute, I designed an evaluation that compared model output with more than 10,600 labeled observations.",
     "tech_tags": [
       "AWS",
       "Amazon Bedrock",
@@ -25,7 +25,7 @@
     "start_date": "2026-01",
     "end_date": "2026-05",
     "is_current": false,
-    "description": "Built production features for an Angular 19+ platform using TypeScript, RxJS, and SCSS, contributing to a shared component library. Architected a configurable video player component system with multiple playback modes and a reusable video-action-bar, and built a multi-agent Angular code review pipeline with Claude Code to automate quality checks. Drove a codebase-wide cleanup that eliminated dead code and untangled long-lived feature branches to stabilize main.",
+    "description": "I built reusable video controls for an Angular application and contributed to the shared component library. I also worked on pull request checks and reconciled long-running feature branches.",
     "tech_tags": [
       "Angular 19",
       "TypeScript",
@@ -38,11 +38,11 @@
   {
     "id": 2,
     "company": "Arizona State University",
-    "role": "Teaching Assistant — Web Design",
+    "role": "Teaching Assistant, Web Design",
     "start_date": "2026-01",
     "end_date": "2026-05",
     "is_current": false,
-    "description": "Teaching assistant under Prof. McCarthy for an HTML/CSS and web design course, supporting students with coursework and feedback.",
+    "description": "I helped teach CIS 300 with Professor Paul McCarthy, reviewing HTML and CSS assignments and giving students feedback on their websites.",
     "tech_tags": [
       "HTML",
       "CSS",
@@ -58,7 +58,7 @@
     "start_date": "2025-05",
     "end_date": "2025-08",
     "is_current": false,
-    "description": "Built and shipped three full-stack, AI-powered web applications end to end using React, Node.js/Express, and MySQL, integrating OpenAI, Gemini, and Groq APIs. Implemented JWT auth and a 6-role RBAC system with real-time processing for an analytics dashboard used by hospitality teams. Optimized the data layer and query pipeline to cut average load time by ~60% for a luxury hotel client generating CHF 45M+ in annual revenue.",
+    "description": "I built three web applications with React, Express and MySQL. On Stayora, I added role-based access and tuned queries to cut average dashboard load time by about 60%.",
     "tech_tags": [
       "React",
       "Node.js",

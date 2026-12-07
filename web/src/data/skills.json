@@ -257,6 +257,12 @@
       "icon_name": null,
       "proficiency": 3,
       "display_order": 6
+    },
+    {
+      "id": 37,
+      "category": "Languages",
+      "name": "SQL",
+      "display_order": 7
     }
   ],
   "Tools": [
@@ -267,6 +273,32 @@
       "icon_name": "SiGit",
       "proficiency": 5,
       "display_order": 1
+    }
+  ],
+  "Cloud & tooling": [
+    {
+      "id": 33,
+      "category": "Cloud & tooling",
+      "name": "AWS Lambda",
+      "display_order": 1
+    },
+    {
+      "id": 34,
+      "category": "Cloud & tooling",
+      "name": "DynamoDB",
+      "display_order": 2
+    },
+    {
+      "id": 35,
+      "category": "Cloud & tooling",
+      "name": "Amazon Cognito",
+      "display_order": 3
+    },
+    {
+      "id": 36,
+      "category": "Cloud & tooling",
+      "name": "GitHub Actions",
+      "display_order": 4
     }
   ]
 }

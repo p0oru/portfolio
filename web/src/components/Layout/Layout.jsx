@@ -1,74 +1,20 @@
-import { useState } from 'react'
-import { Outlet, NavLink } from 'react-router'
-import { motion, AnimatePresence } from 'framer-motion'
-import { FaGithub, FaLinkedin, FaBars, FaTimes } from 'react-icons/fa'
+import { Outlet, useLocation } from 'react-router'
+import Navigation from './Navigation'
+import { useSettings } from '../../hooks/useSettings'
 import styles from './Layout.module.scss'
 
-const NAV_LINKS = [
-  { to: '/about/', label: 'About' },
-  { to: '/projects/', label: 'Projects' },
-  { to: '/blog/', label: 'Blog' },
-  { to: '/resume/', label: 'Resume' },
-]
-
 export default function Layout() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
+  const { pathname } = useLocation()
+  const { settings } = useSettings()
   return (
     <div className={styles.shell}>
-      <header className={styles.header}>
-        <div className={'container ' + styles.headerInner}>
-          <NavLink to="/" className={styles.logo}>Puru Singh</NavLink>
-          <nav className={styles.nav}>
-            {NAV_LINKS.map(({ to, label }) => (
-              <NavLink key={to} to={to} className={({ isActive }) => styles.link + (isActive ? ' ' + styles.active : '')}>
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className={styles.socials}>
-            <a href="https://github.com/p0oru" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
-            <a href="https://www.linkedin.com/in/purusingh2006/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
-            <a href="mailto:connect@puru.live" className={styles.emailText}>connect@puru.live</a>
-          </div>
-          <button className={styles.hamburger} onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
-            {menuOpen ? <FaTimes /> : <FaBars />}
-          </button>
-        </div>
-      </header>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className={styles.mobileMenu}
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-          >
-            {NAV_LINKS.map(({ to, label }) => (
-              <NavLink key={to} to={to} className={styles.mobileLink} onClick={() => setMenuOpen(false)}>
-                {label}
-              </NavLink>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <motion.main
-        className={styles.main}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.28 }}
-      >
-        <Outlet />
-      </motion.main>
-
+      <a className={styles.skip} href="#main-content">Skip to content</a>
+      <Navigation key={'navigation:' + pathname} email={settings.email} />
+      <main key={pathname} id="main-content" className={styles.main}><Outlet /></main>
       <footer className={styles.footer}>
-        <div className="container">
-          {/* Year is prerendered at build time; the client may render a newer one */}
-          <p suppressHydrationWarning>© {new Date().getFullYear()} Puru Singh</p>
+        <div className={'container ' + styles.footerInner}>
+          <span>© {new Date().getFullYear()} Puru Singh</span>
+          <div><a href={'mailto:' + settings.email}>{settings.email}</a><a href={settings.github_url}>GitHub</a><a href={settings.linkedin_url}>LinkedIn</a></div>
         </div>
       </footer>
     </div>

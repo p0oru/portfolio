@@ -5,12 +5,19 @@
     "degree": "B.S.",
     "field": "Computer Science",
     "start_date": "2024-08",
-    "end_date": "2027-12",
-    "gpa": "3.6",
+    "end_date": null,
+    "gpa": "3.67",
     "honors": [
-      "Dean's List Fall 2024",
-      "Ira A. Fulton Schools of Engineering"
+      "Dean's List, Fall 2024 and Fall 2025"
     ],
-    "display_order": 1
+    "display_order": 1,
+    "gpa_term": "Spring 2026",
+    "coursework": [
+      "Data Structures and Algorithms",
+      "Logic in Computer Science",
+      "Computer Organization and Assembly Language Programming",
+      "Discrete Mathematical Structures",
+      "Introduction to Programming Languages"
+    ]
   }
 ]

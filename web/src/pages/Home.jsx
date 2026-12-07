@@ -1,68 +1,49 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
-import { motion } from 'framer-motion'
+import WorkPreview from '../components/ProjectCard/WorkPreview'
 import { useProjects } from '../hooks/useProjects'
-import { useSettings } from '../hooks/useSettings'
-import ProjectCard from '../components/ProjectCard/ProjectCard'
-import styles from './Home.module.scss'
 import { homeMeta } from '../seo/pages'
+import styles from './Home.module.scss'
 
-export function meta() {
-  return homeMeta()
-}
+export const meta = homeMeta
 
 export default function Home() {
-  const { projects, loading } = useProjects()
-  const { settings } = useSettings()
-  const featured = projects.filter((p) => p.featured).slice(0, 3)
-
+  const { projects } = useProjects()
+  const featured = projects.filter(project => project.featured)
+  const [selected, setSelected] = useState(featured[0].slug)
+  const active = featured.find(project => project.slug === selected)
   return (
-    <div className="container">
-      <section className={styles.hero}>
-        <motion.div
-          className={styles.heroContent}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className={styles.badge}>
-            {settings.location || 'Tempe, AZ'} · ASU Dean's List · 3.6 GPA
-          </div>
-          <h1>
-            Hi, I'm <span className={styles.accent}>{settings.name || 'Puru Singh'}</span>
-          </h1>
-          <p className={styles.tagline}>
-            {settings.tagline || 'CS student at ASU building full-stack and AI-powered applications.'}
-          </p>
-          <div className={styles.ctaRow}>
-            <Link to="/projects/" className="btn">View Projects</Link>
-            <Link to="/about/" className="btn-ghost">About Me</Link>
-          </div>
-        </motion.div>
-      </section>
-
-      <section className={styles.projectsSection}>
-        <div className={styles.sectionHeader}>
-          <h2>Featured Projects</h2>
-          <Link to="/projects/" className={styles.seeAll}>See all →</Link>
+    <>
+      <section className={'container ' + styles.intro}>
+        <div>
+          <p className="kicker">Software engineer · Tempe, Arizona</p>
+          <h1>Puru <em>Singh.</em></h1>
         </div>
-        {loading ? (
-          <p style={{ color: 'var(--muted)' }}>Loading…</p>
-        ) : (
-          <div className={styles.grid}>
-            {featured.map((project, i) => (
-              <motion.div
-                key={project.slug}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-              >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
-          </div>
-        )}
+        <div className={styles.statement}>
+          <p>I build software for research teams at ASU’s AI Cloud Innovation Center. Lately, that’s meant student wellbeing studies and handwritten chimpanzee field records.</p>
+          <Link to="/about/" className="text-link">More about me</Link>
+        </div>
       </section>
-    </div>
+      <section className={styles.work} aria-labelledby="selected-work">
+        <div className="container">
+          <div className={styles.workTitle}><h2 id="selected-work">Selected <em>work</em></h2><Link className="text-link" to="/projects/">All projects</Link></div>
+          <div className={styles.gallery}>
+            <div className={styles.choices} role="group" aria-label="Choose a project to preview" data-needs-js>
+              {featured.map(project => (
+                <button type="button" key={project.slug} aria-pressed={selected === project.slug} aria-controls="project-preview" onClick={() => setSelected(project.slug)}>
+                  <small>{project.tagline}</small><span>{project.title}</span>
+                </button>
+              ))}
+            </div>
+            <div id="project-preview" aria-live="polite" className={styles.preview}>
+              <div key={active.slug}>
+                <WorkPreview project={active} />
+                <div className={styles.caption}><p>{active.short_desc}</p><Link to={'/projects/' + active.slug + '/'} aria-label={'Read about ' + active.title}>Read project</Link></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
