@@ -16,7 +16,7 @@ export default function Resume() {
     <div className={'container page ' + styles.wrap}>
       <header className={styles.heading}>
         <div><p className="kicker">{settings.name}</p><h1>Résumé</h1></div>
-        <a className={'btn ' + styles.download} href="/downloads/resume.pdf">Download résumé PDF</a>
+        <a className={'btn ' + styles.download} href="https://puru.live/downloads/resume.pdf">Download résumé PDF</a>
         <p className={styles.printContact}>{settings.email} · puru.live</p>
       </header>
       <section className={styles.section}><h2>Experience</h2><div>

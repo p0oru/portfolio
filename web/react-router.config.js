@@ -1,4 +1,4 @@
-import { rename } from 'node:fs/promises'
+import { rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { contentPages } from './src/seo/site.js'
 
@@ -14,5 +14,8 @@ export default {
   async buildEnd({ reactRouterConfig }) {
     const client = join(reactRouterConfig.buildDirectory, 'client')
     await rename(join(client, '__spa-fallback.html'), join(client, '404.html'))
+    if (process.env.CF_PAGES_COMMIT_SHA) {
+      await writeFile(join(client, 'release.txt'), process.env.CF_PAGES_COMMIT_SHA + '\n')
+    }
   },
 }
