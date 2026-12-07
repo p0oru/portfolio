@@ -23,7 +23,6 @@ export function Layout({ children }) {
         `}</style></noscript>
         <Meta />
         <Links />
-        <script defer src="https://metrics.puru.live/script.js" data-website-id="d511bbab-b7f0-415c-9ce4-217dab667447"></script>
       </head>
       <body>
         {/* #root keeps global.scss's `html, body, #root { height: 100% }` rule working */}

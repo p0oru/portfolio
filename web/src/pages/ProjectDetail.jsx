@@ -21,7 +21,7 @@ export default function ProjectDetail() {
         <p className={styles.summary}>{project.short_desc}</p>
         {project.slug === 'offline-convert' && (
           <div className={styles.download}>
-            <a className="btn" href="/downloads/offline-convert.exe">Download for Windows</a>
+            <a className="btn" href="https://puru.live/downloads/offline-convert.exe">Download for Windows</a>
             <p>64-bit Windows 10 or 11 · 82 MB</p>
           </div>
         )}
